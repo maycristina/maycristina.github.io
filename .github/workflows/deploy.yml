@@ -35,8 +35,8 @@ jobs:
           mkdir -p _site/assets
           rsync -a --exclude='.git' --exclude='.github' --exclude='_ext' --exclude='_site' ./ _site/
           cp _ext/dist/app.min.js _site/assets/app.min.js
+          cp _ext/dist/index.html _site/index.html
           rm -rf _ext
-          # versão no endereço do JS: o cache do Cloudflare (4 h) não serve JS velho com HTML novo
           v=$(sha1sum _site/assets/app.min.js | cut -c1-10)
           sed -i "s|src=\"assets/app.min.js\"|src=\"assets/app.min.js?v=$v\"|" _site/index.html
           grep -q "app.min.js?v=$v" _site/index.html
@@ -44,6 +44,10 @@ jobs:
       - name: Conferir o conteúdo publicado
         run: |
           test -s _site/assets/app.min.js
+          test -s _site/index.html
+          if grep -q "<!--" _site/index.html; then
+            echo "::error::index.html com comentário"; exit 1
+          fi
           if find _site -name '*.js' ! -name 'app.min.js' | grep -q .; then
             echo "::error::arquivo JS inesperado em _site"; exit 1
           fi
