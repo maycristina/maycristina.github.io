@@ -36,6 +36,10 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' --exclude='_ext' --exclude='_site' ./ _site/
           cp _ext/dist/app.min.js _site/assets/app.min.js
           rm -rf _ext
+          # versão no endereço do JS: o cache do Cloudflare (4 h) não serve JS velho com HTML novo
+          v=$(sha1sum _site/assets/app.min.js | cut -c1-10)
+          sed -i "s|src=\"assets/app.min.js\"|src=\"assets/app.min.js?v=$v\"|" _site/index.html
+          grep -q "app.min.js?v=$v" _site/index.html
 
       - name: Conferir o conteúdo publicado
         run: |
