@@ -11,7 +11,7 @@ Mayara Nascimento (maycristina) is a systems programmer and UX/UI designer worki
 - [LinkedIn](https://www.linkedin.com/in/mayara-cristina): experiência profissional
 - [Behance](https://www.behance.net/mayara-cristina): portfólio de design UX/UI
 - [mabo.cc](https://mabo.cc/): MABO, o selo criativo de Mayara Cristina, sob o qual os projetos abaixo são publicados
-- [Blog](https://blog.mayaracristina.dev/): artigos técnicos sobre acessibilidade, automação e UX
+- [Blog](https://blog.mayaracristina.dev/): estudos de caso sobre design systems, acessibilidade, UX, automação, WordPress, PHP, Python e JavaScript
 - [E-mail](mailto:contato@mabo.cc): convites para projetos e contato profissional
 
 ## Projetos (publicados sob o selo MABO)
