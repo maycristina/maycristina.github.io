@@ -1,4 +1,4 @@
-# Mayara Nascimento
+# Mayara Nascimento (Mayara Cristina)
 
 > Mayara Nascimento (maycristina, she/her) é programadora de sistemas e designer UX/UI. Trabalha com PHP, JavaScript, SQL e Python, com foco em automação, integração de sistemas e IA. Site oficial: https://mayaracristina.dev/
 
@@ -8,10 +8,18 @@ Mayara Nascimento (maycristina) is a systems programmer and UX/UI designer worki
 
 - [Site pessoal](https://mayaracristina.dev/): portfólio com projetos (Jim, ferramentas Mabo, Julie Pomodoro, Coin in Box), linha do tempo, mapa de atuação e publicações do blog
 - [GitHub](https://github.com/maycristina): código e projetos
-- [LinkedIn](https://linkedin.com/in/mayara-cristina): experiência profissional
+- [LinkedIn](https://www.linkedin.com/in/mayara-cristina): experiência profissional
 - [Behance](https://www.behance.net/mayara-cristina): portfólio de design UX/UI
-- [mabo.cc](https://mabo.cc/): site do projeto mabo
+- [mabo.cc](https://mabo.cc/): MABO, o selo criativo de Mayara Cristina, sob o qual os projetos abaixo são publicados
+- [Blog](https://blog.mayaracristina.dev/): estudos de caso sobre design systems, acessibilidade, UX, automação, WordPress, PHP, Python e JavaScript
 - [E-mail](mailto:contato@mabo.cc): convites para projetos e contato profissional
+
+## Projetos (publicados sob o selo MABO)
+
+- [Jim — Conversor Acessível](https://jim.mabo.cc/): plugin WordPress gratuito e de código aberto que converte PDF, DOCX, Markdown e TXT em páginas de leitura acessíveis (WCAG 2.1 AA)
+- [Coin in Box](https://coininbox.cc/): jogo de cara ou coroa em 3D com 148 moedas de 135 países e territórios, gratuito e sem cadastro
+- Ferramentas online que rodam no navegador, sem envio de arquivos: [conversor](https://conversor.mabo.cc/), [utils](https://utils.mabo.cc/), [br](https://br.mabo.cc/) e [lab](https://lab.mabo.cc/)
+- Julie Pomodoro: extensão para Chrome com ciclos de foco e pausa ajustáveis (veja [mabo.cc](https://mabo.cc/))
 
 ## Optional
 
