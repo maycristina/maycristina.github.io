@@ -33,7 +33,7 @@ jobs:
       - name: Montar o site
         run: |
           mkdir -p _site/assets
-          rsync -a --exclude='.git' --exclude='.github' --exclude='_ext' --exclude='_site' ./ _site/
+          rsync -a --exclude='.git' --exclude='.github' --exclude='scripts' --exclude='_ext' --exclude='_site' ./ _site/
           cp _ext/dist/app.min.js _site/assets/app.min.js
           cp _ext/dist/index.html _site/index.html
           rm -rf _ext
