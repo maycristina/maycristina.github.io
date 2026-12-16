@@ -1,6 +1,7 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+Disallow: /api/erros/
 
 # Crawlers de treino de modelos: bloqueados. Buscadores e agentes de IA
 # acionados por um usuario (ChatGPT-User, Claude-User, Perplexity-User etc.)

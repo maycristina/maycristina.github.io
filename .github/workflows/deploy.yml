@@ -36,19 +36,30 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' --exclude='scripts' --exclude='_ext' --exclude='_site' ./ _site/
           cp _ext/dist/app.min.js _site/assets/app.min.js
           cp _ext/dist/index.html _site/index.html
+          # páginas de erro: 404.html na raiz é a que o GitHub Pages usa; as outras ficam em /erros/
+          cp _ext/dist/erro.min.js _site/assets/erro.min.js
+          cp -r _ext/dist/erros _site/erros
+          cp _ext/dist/erros/404.html _site/404.html
+          # imagens dos projetos que entram sozinhos (a pasta só existe quando há algum)
+          if [ -d _ext/dist/media ]; then mkdir -p _site/assets/media && cp -r _ext/dist/media/. _site/assets/media/; fi
           rm -rf _ext
           v=$(sha1sum _site/assets/app.min.js | cut -c1-10)
           sed -i "s|src=\"assets/app.min.js\"|src=\"assets/app.min.js?v=$v\"|" _site/index.html
           grep -q "app.min.js?v=$v" _site/index.html
+          e=$(sha1sum _site/assets/erro.min.js | cut -c1-10)
+          sed -i "s|src=\"/assets/erro.min.js\"|src=\"/assets/erro.min.js?v=$e\"|" _site/404.html _site/erros/*.html
+          grep -q "erro.min.js?v=$e" _site/404.html
 
       - name: Conferir o conteúdo publicado
         run: |
           test -s _site/assets/app.min.js
           test -s _site/index.html
-          if grep -q "<!--" _site/index.html; then
-            echo "::error::index.html com comentário"; exit 1
+          test -s _site/404.html
+          test -s _site/assets/erro.min.js
+          if grep -q "<!--" _site/index.html _site/404.html _site/erros/*.html; then
+            echo "::error::página com comentário"; exit 1
           fi
-          if find _site -name '*.js' ! -name 'app.min.js' | grep -q .; then
+          if find _site -name '*.js' ! -name 'app.min.js' ! -name 'erro.min.js' | grep -q .; then
             echo "::error::arquivo JS inesperado em _site"; exit 1
           fi
 
